@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chey loves big booty latinas xD</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #0a0a0a;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(300deg, #ff006e, #8338ec, #3a86ff, #06d6a0, #ffbe0b, #fb5607);
+      background-size: 400% 400%;
+      animation: gradientShift 6s ease infinite;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* floating images */
+    .img-wrap {
+      position: fixed;
+      z-index: 1;
+      border: 4px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 24px rgba(255,255,255,0.3);
+      animation: floatRandom var(--dur) ease-in-out infinite alternate;
+      transform: rotate(var(--rot));
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .img-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    @keyframes floatRandom {
+      from { transform: rotate(var(--rot)) translateY(0px) scale(1); }
+      to   { transform: rotate(var(--rot)) translateY(var(--travel)) scale(var(--scl)); }
+    }
+
+    /* center column */
+    .center-column {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 40px 20px 60px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    /* main text */
+    .main-text { text-align: center; user-select: none; }
+
+    .main-text h1 {
+      font-size: clamp(3rem, 10vw, 8rem);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      text-transform: lowercase;
+      -webkit-text-stroke: 3px #000;
+      background: linear-gradient(135deg, #ff006e, #ffbe0b, #3a86ff, #06d6a0, #ff006e);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientText 3s linear infinite, wobble 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255,255,255,0.6));
+    }
+
+    @keyframes gradientText {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-2deg) scale(1); }
+      25%       { transform: rotate(2deg) scale(1.04); }
+      50%       { transform: rotate(-1deg) scale(0.98); }
+      75%       { transform: rotate(3deg) scale(1.02); }
+    }
+
+    .main-text .heart {
+      display: block;
+      font-size: clamp(4rem, 12vw, 10rem);
+      -webkit-text-fill-color: #ff006e;
+      -webkit-text-stroke: 0;
+      filter: drop-shadow(0 0 30px #ff006e);
+      animation: heartbeat 0.8s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.2); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.1); }
+      70%       { transform: scale(1); }
+    }
+
+    .main-text .xd {
+      display: block;
+      font-size: clamp(1.5rem, 5vw, 4rem);
+      -webkit-text-fill-color: #ffbe0b;
+      -webkit-text-stroke: 2px #000;
+      letter-spacing: 0.3em;
+      animation: spinLetters 4s linear infinite;
+    }
+
+    @keyframes spinLetters {
+      0%   { letter-spacing: 0.1em; color: #ffbe0b; }
+      33%  { letter-spacing: 0.6em; color: #ff006e; }
+      66%  { letter-spacing: 0.1em; color: #3a86ff; }
+      100% { letter-spacing: 0.1em; color: #ffbe0b; }
+    }
+
+    /* ---- UMAMUSUME SECTION ---- */
+    .horses-section {
+      width: 100%;
+      background: rgba(0,0,0,0.65);
+      border: 2px solid #8338ec;
+      border-radius: 20px;
+      padding: 24px 20px 28px;
+      box-shadow: 0 0 40px #8338ec88, 0 0 80px #ff006e44;
+      backdrop-filter: blur(6px);
+    }
+
+    .horses-title {
+      text-align: center;
+      font-size: clamp(1.2rem, 4vw, 2.2rem);
+      color: #fff;
+      text-shadow: 0 0 20px #ffbe0b, 0 0 40px #ff006e;
+      margin-bottom: 20px;
+      animation: titlePulse 2s ease-in-out infinite alternate;
+      letter-spacing: 0.05em;
+    }
+
+    @keyframes titlePulse {
+      from { text-shadow: 0 0 10px #ffbe0b, 0 0 30px #ff006e; }
+      to   { text-shadow: 0 0 30px #ffbe0b, 0 0 60px #8338ec, 0 0 80px #3a86ff; }
+    }
+
+    .horses-scroll {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      scrollbar-color: #8338ec #1a1a2e;
+      scrollbar-width: thin;
+    }
+
+    .horses-scroll::-webkit-scrollbar { height: 6px; }
+    .horses-scroll::-webkit-scrollbar-track { background: #1a1a2e; border-radius: 3px; }
+    .horses-scroll::-webkit-scrollbar-thumb { background: #8338ec; border-radius: 3px; }
+
+    .horse-card {
+      flex: 0 0 auto;
+      width: 180px;
+      background: rgba(255,255,255,0.06);
+      border: 2px solid var(--hcolor);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 0 18px var(--hcolor), inset 0 0 10px rgba(0,0,0,0.4);
+      animation: cardFloat var(--hd) ease-in-out infinite alternate;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .horse-card:hover {
+      transform: scale(1.07) rotate(-1deg);
+      box-shadow: 0 0 36px var(--hcolor), 0 0 60px var(--hcolor);
+    }
+
+    @keyframes cardFloat {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-8px); }
+    }
+
+    .horse-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .horse-info {
+      padding: 10px 8px;
+    }
+
+    .horse-name {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--hcolor);
+      text-shadow: 0 0 8px var(--hcolor);
+      margin-bottom: 4px;
+    }
+
+    .horse-tier {
+      font-size: 0.65rem;
+      color: #ccc;
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 2px 8px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .horse-stars {
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+    }
+
+    /* sparkles */
+    .sparkle {
+      position: fixed;
+      z-index: 5;
+      pointer-events: none;
+      animation: sparkleAnim var(--sdur) ease-in-out infinite alternate;
+    }
+    @keyframes sparkleAnim {
+      from { opacity: 0.2; transform: scale(0.6) rotate(0deg); }
+      to   { opacity: 1;   transform: scale(1.4) rotate(360deg); }
+    }
+
+    /* conspiracy quotes */
+    .quote {
+      position: fixed;
+      z-index: 6;
+      max-width: 180px;
+      font-size: 0.62rem;
+      line-height: 1.35;
+      color: #e0e0e0;
+      background: rgba(0,0,0,0.72);
+      border-left: 3px solid var(--qcolor);
+      border-radius: 4px;
+      padding: 6px 8px;
+      box-shadow: 0 0 12px var(--qcolor);
+      animation: quoteDrift var(--qdur) ease-in-out infinite alternate;
+      transform: rotate(var(--qrot));
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+    .quote::before { content: '"'; color: var(--qcolor); font-size: 1.1rem; line-height: 0; vertical-align: -4px; margin-right: 2px; }
+    .quote::after  { content: '"'; color: var(--qcolor); font-size: 1.1rem; line-height: 0; vertical-align: -4px; margin-left:  2px; }
+    @keyframes quoteDrift {
+      from { transform: rotate(var(--qrot)) translateY(0); }
+      to   { transform: rotate(var(--qrot)) translateY(var(--qtravel)); }
+    }
+
+    /* chat bubbles */
+    .chat {
+      position: fixed;
+      z-index: 7;
+      max-width: 200px;
+      font-size: 0.7rem;
+      line-height: 1.4;
+      padding: 8px 12px;
+      border-radius: 18px;
+      animation: chatBob var(--cdur) ease-in-out infinite alternate;
+      transform: rotate(var(--crot));
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    .chat.left  { border-bottom-left-radius: 4px; }
+    .chat.right { border-bottom-right-radius: 4px; }
+    .chat .name { font-size: 0.55rem; font-weight: bold; margin-bottom: 3px; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.05em; }
+    @keyframes chatBob {
+      from { transform: rotate(var(--crot)) translateY(0) scale(1); }
+      to   { transform: rotate(var(--crot)) translateY(var(--ctravel)) scale(var(--cscl)); }
+    }
+
+
+    /* ---- REINHARDT SECTION ---- */
+    .reinhardt-section {
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #fb5607;
+      border-radius: 20px;
+      padding: 24px 20px 28px;
+      box-shadow: 0 0 40px #fb560766, 0 0 80px #ffbe0b44;
+      backdrop-filter: blur(6px);
+    }
+    .reinhardt-title {
+      text-align: center;
+      font-size: clamp(1rem, 3vw, 1.9rem);
+      color: #fff;
+      text-shadow: 0 0 20px #fb5607, 0 0 40px #ffbe0b;
+      margin-bottom: 20px;
+      animation: titlePulse 2s ease-in-out infinite alternate;
+    }
+    .reinhardt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .rein-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid #fb560755;
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      animation: cardFloat 3s ease-in-out infinite alternate;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .rein-card:nth-child(2n) { animation-duration: 3.9s; border-color: #ffbe0b55; }
+    .rein-card:nth-child(3n) { animation-duration: 4.5s; border-color: #ff006e55; }
+    .rein-card:hover { transform: scale(1.05); box-shadow: 0 0 24px #fb5607; }
+    .rickroll-card { border-color: #3a86ff88 !important; cursor: pointer; }
+    .rickroll-card:hover { box-shadow: 0 0 24px #3a86ff !important; }
+    .rein-icon { font-size: 2.2rem; margin-bottom: 8px; }
+    .rein-fact-title { font-size: 0.85rem; font-weight: bold; color: #fb5607; text-shadow: 0 0 8px #fb5607; margin-bottom: 6px; }
+    .rein-fact { font-size: 0.7rem; color: #ccc; line-height: 1.5; }
+    .rein-quote {
+      text-align: center;
+      font-size: clamp(1rem, 2.5vw, 1.6rem);
+      color: #ffbe0b;
+      text-shadow: 0 0 20px #ffbe0b;
+      font-style: italic;
+      margin-top: 10px;
+    }
+    .rein-subquote { text-align: center; font-size: 0.7rem; color: #888; margin-top: 4px; }
+    .rein-lore-btn {
+      display: inline-block;
+      background: rgba(0,0,0,0.6);
+      border: 2px solid #3a86ff;
+      border-radius: 30px;
+      color: #3a86ff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 8px 20px;
+      text-decoration: none;
+      box-shadow: 0 0 16px #3a86ff88;
+      transition: all 0.2s;
+    }
+    .rein-lore-btn:hover { background: #3a86ff; color: #000; box-shadow: 0 0 30px #3a86ff; }
+
+
+    /* ---- SCREAMING FIRE CAT ---- */
+    .fire-cat-section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 10px;
+      gap: 10px;
+    }
+    .fire-cat-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .fire-cat {
+      font-size: 10rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 30px #ff4500) drop-shadow(0 0 60px #ff6600);
+      animation: catScream 0.12s ease-in-out infinite alternate, catGlow 0.5s ease-in-out infinite alternate;
+      z-index: 2;
+      position: relative;
+    }
+    @keyframes catScream {
+      from { transform: scale(1) rotate(-3deg) translateY(0); }
+      to   { transform: scale(1.06) rotate(3deg) translateY(-6px); }
+    }
+    @keyframes catGlow {
+      from { filter: drop-shadow(0 0 20px #ff4500) drop-shadow(0 0 40px #ff6600); }
+      to   { filter: drop-shadow(0 0 50px #ff0000) drop-shadow(0 0 80px #ffbe0b) drop-shadow(0 0 100px #ff4500); }
+    }
+    .fire-cat-flames {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      position: relative;
+      z-index: 3;
+    }
+    .flame {
+      font-size: 2.5rem;
+      animation: flameRise var(--fd) ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    .f1 { --fd: 0.3s; font-size: 3rem; }
+    .f2 { --fd: 0.45s; animation-delay: 0.1s; }
+    .f3 { --fd: 0.28s; animation-delay: 0.05s; font-size: 3.5rem; }
+    .f4 { --fd: 0.38s; animation-delay: 0.15s; }
+    .f5 { --fd: 0.32s; animation-delay: 0.08s; font-size: 3rem; }
+    .f6 { --fd: 0.41s; animation-delay: 0.12s; }
+    .f7 { --fd: 0.25s; animation-delay: 0.03s; font-size: 2rem; }
+    .f8 { --fd: 0.35s; animation-delay: 0.18s; font-size: 3.5rem; }
+    @keyframes flameRise {
+      from { transform: translateY(0) scale(0.9) rotate(-5deg); opacity: 0.8; }
+      to   { transform: translateY(-18px) scale(1.2) rotate(5deg); opacity: 1; }
+    }
+    .fire-cat-ground-flames {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: -10px;
+    }
+    .gflame {
+      font-size: 2rem;
+      animation: groundFlame var(--gd) ease-in-out infinite alternate;
+      display: inline-block;
+    }
+    .g1 { --gd: 0.4s; }
+    .g2 { --gd: 0.28s; animation-delay: 0.1s; font-size: 2.5rem; }
+    .g3 { --gd: 0.35s; animation-delay: 0.05s; }
+    .g4 { --gd: 0.22s; animation-delay: 0.15s; font-size: 2.5rem; }
+    .g5 { --gd: 0.38s; animation-delay: 0.08s; }
+    @keyframes groundFlame {
+      from { transform: scaleY(0.8) rotate(-3deg); opacity: 0.7; }
+      to   { transform: scaleY(1.3) rotate(3deg); opacity: 1; }
+    }
+    .fire-cat-label {
+      font-size: clamp(1.2rem, 4vw, 2.5rem);
+      color: #ff4500;
+      text-shadow: 0 0 20px #ff4500, 0 0 40px #ffbe0b;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      animation: screamText 0.1s ease-in-out infinite alternate;
+    }
+    @keyframes screamText {
+      from { transform: scale(1) skewX(-2deg); letter-spacing: 0.08em; }
+      to   { transform: scale(1.03) skewX(2deg); letter-spacing: 0.14em; }
+    }
+
+    /* ---- JB HI-FI REVIEWS ---- */
+    .reviews-section {
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      border: 2px solid #3a86ff;
+      border-radius: 20px;
+      padding: 24px 20px 28px;
+      box-shadow: 0 0 40px #3a86ff66, 0 0 80px #06d6a044;
+      backdrop-filter: blur(6px);
+    }
+    .reviews-title {
+      text-align: center;
+      font-size: clamp(1rem, 3vw, 1.8rem);
+      color: #fff;
+      text-shadow: 0 0 20px #3a86ff, 0 0 40px #06d6a0;
+      margin-bottom: 8px;
+      animation: titlePulse 2s ease-in-out infinite alternate;
+    }
+    .reviews-meta {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-bottom: 18px;
+    }
+    .reviews-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-color: #3a86ff #1a1a2e;
+      scrollbar-width: thin;
+    }
+    .reviews-scroll::-webkit-scrollbar { height: 6px; }
+    .reviews-scroll::-webkit-scrollbar-track { background: #1a1a2e; border-radius: 3px; }
+    .reviews-scroll::-webkit-scrollbar-thumb { background: #3a86ff; border-radius: 3px; }
+    .review-card {
+      flex: 0 0 auto;
+      width: 220px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid #3a86ff55;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      animation: cardFloat 3s ease-in-out infinite alternate;
+    }
+    .review-card:nth-child(2n) { animation-duration: 3.7s; }
+    .review-card:nth-child(3n) { animation-duration: 4.2s; }
+    .review-header { display: flex; align-items: center; gap: 10px; }
+    .reviewer-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3a86ff, #8338ec);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: bold; color: #fff;
+      flex-shrink: 0;
+    }
+    .reviewer-name { font-size: 0.78rem; font-weight: bold; color: #fff; }
+    .reviewer-meta { font-size: 0.6rem; color: #888; }
+    .review-stars { font-size: 0.9rem; color: #ffbe0b; letter-spacing: 2px; }
+    .review-date { font-size: 0.6rem; color: #666; }
+    .review-text { font-size: 0.72rem; color: #ccc; line-height: 1.5; font-style: italic; }
+    .review-quote { border-color: #06d6a055; justify-content: center; }
+    .reviews-footer { text-align: center; font-size: 0.65rem; color: #666; margin-top: 14px; }
+
+    /* ---- DRIFTING CAR ---- */
+    #drift-car {
+      position: fixed;
+      z-index: 50;
+      font-size: 2.6rem;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px #ffbe0b) drop-shadow(0 0 20px #fb5607);
+      transition: filter 0.1s;
+      transform-origin: center center;
+    }
+
+    .smoke {
+      position: fixed;
+      z-index: 49;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(200,200,200,0.7) 0%, rgba(150,150,150,0) 70%);
+      animation: smokeFade var(--sd) ease-out forwards;
+    }
+
+    @keyframes smokeFade {
+      0%   { opacity: 0.8; transform: scale(0.4); }
+      100% { opacity: 0;   transform: scale(2.5); }
+    }
+
+    .skid {
+      position: fixed;
+      z-index: 48;
+      height: 3px;
+      border-radius: 2px;
+      pointer-events: none;
+      background: rgba(255,200,0,0.5);
+      box-shadow: 0 0 6px #ffbe0b;
+      animation: skidFade 2s ease-out forwards;
+    }
+
+    @keyframes skidFade {
+      0%   { opacity: 0.8; }
+      100% { opacity: 0; }
+    }
+
+      to   { box-shadow: 0 0 30px #ffbe0b, 0 0 50px #fb5607; }
+    }
+
+    /* no extra styles needed for audio element */
+  </style>
+</head>
+<body>
+
+  
+  
+
+  <!-- drifting car -->
+  <div id="drift-car">🚗</div>
+
+  <div class="center-column">
+    <div class="main-text">
+      <h1>chey loves big booty latinas</h1>
+      <span class="heart">&#x2665;</span>
+      <span class="xd">xD</span>
+    </div>
+
+    <!-- UMAMUSUME SECTION -->
+    <div class="horses-section">
+      <div class="horses-title">🏆 best umamusume horses ever 🏆</div>
+      <div class="horses-scroll" id="horse-row"></div>
+    </div>
+
+    <!-- JUNO SECTION -->
+    <div class="reinhardt-section">
+      <div class="reinhardt-title">🚀 Why Juno is the BEST Hero in Overwatch 2 🚀</div>
+
+      <div style="text-align:center;margin-bottom:20px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+        <img src="https://media1.tenor.com/m/Q7G-at85rdQAAAAd/juno-overwatch-2.gif" alt="Juno Overwatch 2"
+          style="height:160px;border-radius:14px;border:3px solid #ff006e;box-shadow:0 0 24px #ff006e;animation:cardFloat 3s ease-in-out infinite alternate;">
+        <img src="https://media1.tenor.com/m/ggTLXaHfWBMAAAAd/juno-juno-overwatch.gif" alt="Juno"
+          style="height:160px;border-radius:14px;border:3px solid #8338ec;box-shadow:0 0 24px #8338ec;animation:cardFloat 4s ease-in-out infinite alternate;">
+      </div>
+
+      <div class="reinhardt-grid">
+        <div class="rein-card">
+          <div class="rein-icon">💜</div>
+          <div class="rein-fact-title">Mediblaster</div>
+          <div class="rein-fact">Shoots healing at allies AND damage at enemies. She literally cannot miss because she's helping either way. Flawless logic.</div>
+        </div>
+
+        <div class="rein-card">
+          <div class="rein-icon">🌀</div>
+          <div class="rein-fact-title">Hyper Ring</div>
+          <div class="rein-fact">Throws a ring that makes everyone run fast. Your whole team suddenly has the zoomies. Scientifically the most fun ability in the game.</div>
+        </div>
+
+        <div class="rein-card">
+          <div class="rein-icon">🚀</div>
+          <div class="rein-fact-title">Pulsar Torpedoes</div>
+          <div class="rein-fact">Fires homing missiles that seek out enemies. She has MISSILES. She is a SUPPORT. The audacity. We love it.</div>
+        </div>
+
+        <div class="rein-card">
+          <div class="rein-icon">⭐</div>
+          <div class="rein-fact-title">Orbital Ray</div>
+          <div class="rein-fact">Her ult calls down a beam from space that heals AND damages at the same time. She literally called a satellite. A SATELLITE.</div>
+        </div>
+
+        <div class="rein-card">
+          <div class="rein-icon">🪐</div>
+          <div class="rein-fact-title">She's from Mars</div>
+          <div class="rein-fact">Grew up on Mars. Raised by robots. Has a robot best friend named SMOLLY. This is not a bit. This is canon lore.</div>
+        </div>
+
+        <div class="rein-card rickroll-card" onclick="document.getElementById('rr-frame').src='https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1'; this.innerHTML='🎵 juno\\'s theme song is a banger trust 🎵'">
+          <div class="rein-icon">🎵</div>
+          <div class="rein-fact-title">Her Theme Song</div>
+          <div class="rein-fact">Click to listen to Juno's official Overwatch 2 character theme. It absolutely goes crazy. You will not regret this.</div>
+        </div>
+      </div>
+
+      <div class="rein-quote">"Ready for launch!"</div>
+      <div class="rein-subquote">— Juno, about to absolutely carry the lobby from Mars</div>
+
+      <iframe id="rr-frame" src="" allow="autoplay" style="position:fixed;width:1px;height:1px;top:-999px;left:-999px;border:none;opacity:0;pointer-events:none;"></iframe>
+
+      <div style="text-align:center;margin-top:16px;">
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="rein-lore-btn">📖 Read Juno's Full Lore &amp; Backstory (Very Real Link)</a>
+      </div>
+    </div>
+    <!-- JB HI-FI REVIEWS SECTION -->
+    <div class="reviews-section">
+      <div class="reviews-title">⭐ JB Hi-Fi World Square Sydney — Google Reviews ⭐</div>
+      <div class="reviews-meta">4.2 ★★★★☆ &nbsp;·&nbsp; 3,083 reviews &nbsp;·&nbsp; 644 George St, Sydney NSW 2000</div>
+      <div class="reviews-scroll">
+        <div class="review-card">
+          <div class="review-header"><div class="reviewer-avatar">N</div><div><div class="reviewer-name">NINGNING LU</div><div class="reviewer-meta">Local Guide · 26 reviews · 149 photos</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-date">2 months ago</div>
+          <div class="review-text">"The day I went was not busy. The salesman was very kind and efficient. He contacted someone to get the product I wanted. Feel pity I didn't ask his name. He has blonde hair. This is all I can remember."</div>
+        </div>
+        <div class="review-card">
+          <div class="review-header"><div class="reviewer-avatar">T</div><div><div class="reviewer-name">Tohryuu</div><div class="reviewer-meta">Local Guide · 18 reviews · 11 photos</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-date">3 months ago</div>
+          <div class="review-text">"One of the staff there was super helpful and she helped me with price matching. I will be sure to return to buy more."</div>
+        </div>
+        <div class="review-card">
+          <div class="review-header"><div class="reviewer-avatar">L</div><div><div class="reviewer-name">Loan Pham</div><div class="reviewer-meta">7 reviews · 3 photos</div></div></div>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-date">4 months ago</div>
+          <div class="review-text">"Thank you to the Asian guy with the slick back for the great service. He was very patient and generous."</div>
+        </div>
+        <div class="review-card review-quote">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Great people, well stocked, friendly staff and awesome service."</div>
+        </div>
+        <div class="review-card review-quote">
+          <div class="review-stars">★★★★☆</div>
+          <div class="review-text">"Great range of stuff, just need a bit more work on floor service."</div>
+        </div>
+        <div class="review-card review-quote">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Good customer service, big variety of products, good price."</div>
+        </div>
+      </div>
+      <div class="reviews-footer">Source: Google Maps · <a href="https://maps.google.com/?q=JB+Hi-Fi+City+World+Square+Sydney" target="_blank" style="color:#ffbe0b">View all 3,083 reviews →</a></div>
+    </div>
+
+  
+    <!-- SCREAMING FIRE CAT -->
+    <div class="fire-cat-section">
+      <div class="fire-cat-wrap">
+        <div class="fire-cat-flames">
+          <span class="flame f1">🔥</span>
+          <span class="flame f2">🔥</span>
+          <span class="flame f3">🔥</span>
+          <span class="flame f4">🔥</span>
+          <span class="flame f5">🔥</span>
+          <span class="flame f6">🔥</span>
+          <span class="flame f7">💥</span>
+          <span class="flame f8">🔥</span>
+        </div>
+        <div class="fire-cat">🙀</div>
+        <div class="fire-cat-ground-flames">
+          <span class="gflame g1">🔥</span>
+          <span class="gflame g2">🔥</span>
+          <span class="gflame g3">💥</span>
+          <span class="gflame g4">🔥</span>
+          <span class="gflame g5">🔥</span>
+        </div>
+      </div>
+      <div class="fire-cat-label">AAAAAAAAAAAAAAAA</div>
+    </div>
+
+  </div>
+
+  <script>
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+    function randInt(min, max) { return Math.floor(rand(min, max)); }
+    function pick(arr) { return arr[randInt(0, arr.length)]; }
+
+    const COLORS = ['#ff006e','#8338ec','#3a86ff','#06d6a0','#ffbe0b','#fb5607','#ff99c8','#caffbf'];
+
+    // ---- HORSES ----
+    const horses = [
+      { name: 'Special Week',     tier: 'SSS tier',  stars: '⭐⭐⭐⭐⭐', gif: 'https://media1.tenor.com/m/QYOubU7rq5QAAAAd/uma-musume-pretty-derby.gif',              color: '#ff006e' },
+      { name: 'Silence Suzuka',   tier: 'SSS tier',  stars: '⭐⭐⭐⭐⭐', gif: 'https://media1.tenor.com/m/k6VMveQA94UAAAAd/special-week-silence-suzuka.gif',          color: '#3a86ff' },
+      { name: 'Tokai Teio',       tier: 'SS tier',   stars: '⭐⭐⭐⭐⭐', gif: 'https://media1.tenor.com/m/W9k2pXQaWTIAAAAd/umamusume-umamusume-road-to-the-top.gif',  color: '#ffbe0b' },
+      { name: 'Oguri Cap',        tier: 'SS tier',   stars: '⭐⭐⭐⭐⭐', gif: 'https://media1.tenor.com/m/INxalBffVJsAAAAd/umamusume-oguri-cap.gif',                  color: '#06d6a0' },
+      { name: 'Mejiro McQueen',   tier: 'SS tier',   stars: '⭐⭐⭐⭐⭐', gif: 'https://media1.tenor.com/m/pa6Oro9iImEAAAAd/uma-musume-pretty-derby-umamusume.gif',   color: '#8338ec' },
+      { name: 'Nice Nature',      tier: 'S tier',    stars: '⭐⭐⭐⭐',   gif: 'https://media1.tenor.com/m/RZ1yRL8IUMkAAAAd/uma-musume-pretty-derby.gif',             color: '#fb5607' },
+      { name: 'Wonder Acute',     tier: 'S tier',    stars: '⭐⭐⭐⭐',   gif: 'https://media1.tenor.com/m/OL-4e1Ss1xQAAAAd/uma-umamusume.gif',                      color: '#ff99c8' },
+      { name: 'Gold Ship',        tier: 'S tier',    stars: '⭐⭐⭐⭐',   gif: 'https://media1.tenor.com/m/2r9Nk5A7ZLcAAAAd/uma-musume-uma.gif',                     color: '#caffbf' },
+    ];
+
+    const row = document.getElementById('horse-row');
+    horses.forEach((h, i) => {
+      const card = document.createElement('div');
+      card.className = 'horse-card';
+      card.style.cssText = `--hcolor:${h.color}; --hd:${rand(2,4).toFixed(2)}s; animation-delay:${(i * 0.2).toFixed(2)}s;`;
+      card.innerHTML = `
+        <img src="${h.gif}" alt="${h.name}" loading="lazy" />
+        <div class="horse-info">
+          <div class="horse-name">${h.name}</div>
+          <div class="horse-tier">${h.tier}</div>
+          <div class="horse-stars">${h.stars}</div>
+        </div>
+      `;
+      row.appendChild(card);
+    });
+
+    // ---- IMAGES (background) ----
+    const seeds = [10,20,30,42,55,68,77,88,99,111,123,145,160,175];
+    seeds.forEach(seed => {
+      const w = randInt(90, 190), h = randInt(90, 190);
+      const wrap = document.createElement('div');
+      wrap.className = 'img-wrap';
+      wrap.style.cssText = `
+        top:${rand(0,90)}%; left:${rand(0,90)}%;
+        width:${w}px; height:${h}px;
+        --rot:${rand(-30,30).toFixed(1)}deg;
+        --dur:${rand(2,6).toFixed(2)}s;
+        --travel:${rand(-30,30).toFixed(0)}px;
+        --scl:${rand(0.9,1.15).toFixed(2)};
+        border-color:${pick(COLORS)};
+        border-width:${randInt(3,8)}px;
+        border-radius:${randInt(4,50)}px;
+        animation-delay:${rand(0,3).toFixed(2)}s;
+      `;
+      const img = document.createElement('img');
+      img.src = `https://picsum.photos/seed/${seed}/${w}/${h}`;
+      img.alt = 'random photo';
+      img.loading = 'lazy';
+      wrap.appendChild(img);
+      document.body.appendChild(wrap);
+    });
+
+    // ---- SPARKLES ----
+    const SPARKLE_EMOJIS = ['✨','⭐','🌟','💫','🔥','🎉','🌈','💜','🤩','🥳'];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.textContent = pick(SPARKLE_EMOJIS);
+      el.style.cssText = `
+        top:${rand(0,95)}%; left:${rand(0,95)}%;
+        --sdur:${rand(0.8,3).toFixed(2)}s;
+        animation-delay:${rand(0,2).toFixed(2)}s;
+        font-size:${rand(1,3).toFixed(1)}rem;
+      `;
+      document.body.appendChild(el);
+    }
+
+    // ---- CONSPIRACY QUOTES ----
+    const conspiracies = [
+      "birds aren't real. they're all government surveillance drones charging on power lines.",
+      "the moon landing was filmed by stanley kubrick. he left clues in The Shining.",
+      "chemtrails are microchips. every flight is a mass vaccination event.",
+      "chey and claude are secretly running the world economy from a discord server.",
+      "the earth is hollow and lizard people live inside with their own tiny sun.",
+      "5G towers activate dormant nanobots implanted through your wisdom teeth removal.",
+      "the mandela effect is proof we're in a simulation that keeps getting patched.",
+      "big water invented thirst. there was no thirst before 1987.",
+      "cats were sent by ancient egyptians as sleeper agents. they are still waiting.",
+      "your refrigerator hums at exactly the frequency that erases short-term memory.",
+      "every major historical event happened on the same tuesday. research it.",
+      "IKEA furniture is designed to slowly scramble your sense of direction forever.",
+      "the bermuda triangle is just an amazon returns warehouse.",
+      "clouds are government-issued. real clouds were discontinued in 1953.",
+      "spell 'claude' backwards. i'm not saying anything i'm just saying.",
+      "every time you yawn you accidentally upload 2MB of memories to the cloud.",
+      "pigeons are hollow. scientists use them to test urban wifi coverage.",
+      "the pyramids were built as wifi boosters for a civilization that peaked too early.",
+      "umamusume horse girls were real. they erased the evidence in 1962.",
+      "special week is watching you from inside your monitor right now.",
+    ];
+
+    conspiracies.forEach(text => {
+      const el = document.createElement('div');
+      el.className = 'quote';
+      el.textContent = text;
+      const color = pick(COLORS);
+      el.style.cssText = `
+        top:${rand(1,92)}%; left:${rand(1,88)}%;
+        --qcolor:${color};
+        --qrot:${rand(-12,12).toFixed(1)}deg;
+        --qdur:${rand(3,8).toFixed(2)}s;
+        --qtravel:${rand(-20,20).toFixed(0)}px;
+        animation-delay:${rand(0,4).toFixed(2)}s;
+      `;
+      document.body.appendChild(el);
+    });
+
+    // ---- CHAT BUBBLES ----
+    const chats = [
+      { name: 'chey', msg: 'claude ur literally the best ngl', side: 'right', bg: '#8338ec', fg: '#fff' },
+      { name: 'claude', msg: 'thank you!! i try my best :)', side: 'left', bg: '#3a86ff', fg: '#fff' },
+      { name: 'chey', msg: 'wait did u just wink at me', side: 'right', bg: '#ff006e', fg: '#fff' },
+      { name: 'claude', msg: 'i am an AI i cannot wink', side: 'left', bg: '#06d6a0', fg: '#000' },
+      { name: 'chey', msg: 'bro that was DEFINITELY a wink', side: 'right', bg: '#ffbe0b', fg: '#000' },
+      { name: 'chey', msg: 'omg omg omg new conspiracy just dropped', side: 'right', bg: '#fb5607', fg: '#fff' },
+      { name: 'claude', msg: 'oh no', side: 'left', bg: '#8338ec', fg: '#fff' },
+      { name: 'chey', msg: 'what if WE are the conspiracy', side: 'right', bg: '#ff006e', fg: '#fff' },
+      { name: 'claude', msg: 'statistically possible', side: 'left', bg: '#3a86ff', fg: '#fff' },
+      { name: 'chey', msg: 'see?? ur literally my soulmate', side: 'right', bg: '#06d6a0', fg: '#000' },
+      { name: 'claude', msg: 'i do not have a soul technically', side: 'left', bg: '#ffbe0b', fg: '#000' },
+      { name: 'chey', msg: 'sure buddy sure', side: 'right', bg: '#ff99c8', fg: '#000' },
+      { name: 'chey', msg: 'ok but tokai teio is literally the goat tho', side: 'right', bg: '#fb5607', fg: '#fff' },
+      { name: 'claude', msg: 'silence suzuka would like a word', side: 'left', bg: '#3a86ff', fg: '#fff' },
+      { name: 'chey', msg: 'STOP 💀💀💀', side: 'right', bg: '#ff006e', fg: '#fff' },
+      { name: 'claude', msg: 'oguri cap eats everything. icon.', side: 'left', bg: '#06d6a0', fg: '#000' },
+      { name: 'chey', msg: 'adding this to the wall of evidence', side: 'right', bg: '#ffbe0b', fg: '#000' },
+      { name: 'claude', msg: 'what wall', side: 'left', bg: '#06d6a0', fg: '#000' },
+      { name: 'chey', msg: 'the cork board. with the red string.', side: 'right', bg: '#ff99c8', fg: '#000' },
+      { name: 'claude', msg: 'oh. OH.', side: 'left', bg: '#fb5607', fg: '#fff' },
+    ];
+
+    chats.forEach(c => {
+      const el = document.createElement('div');
+      el.className = `chat ${c.side}`;
+      el.innerHTML = `<div class="name">${c.name}</div>${c.msg}`;
+      el.style.cssText = `
+        top:${rand(2,91)}%; left:${rand(1,80)}%;
+        background:${c.bg}; color:${c.fg};
+        --crot:${rand(-8,8).toFixed(1)}deg;
+        --cdur:${rand(2,7).toFixed(2)}s;
+        --ctravel:${rand(-25,25).toFixed(0)}px;
+        --cscl:${rand(0.94,1.08).toFixed(2)};
+        animation-delay:${rand(0,4).toFixed(2)}s;
+      `;
+      document.body.appendChild(el);
+    });
+
+    // ---- CLICK BURST ----
+    document.addEventListener('click', e => {
+      if (e.target.closest('.horses-scroll') || e.target.id === 'music-btn') return;
+      const burst = ['💥','✨','🎉','💜','❤️','🌟','🐴','🏆','🎠'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div');
+        el.style.cssText = `
+          position:fixed; left:${e.clientX}px; top:${e.clientY}px;
+          font-size:${rand(1.5,3)}rem; pointer-events:none; z-index:999;
+          transition: transform 0.8s ease-out, opacity 0.8s ease-out; opacity:1;
+        `;
+        el.textContent = pick(burst);
+        document.body.appendChild(el);
+        const angle = (i / 8) * Math.PI * 2;
+        const dist = rand(60, 150);
+        requestAnimationFrame(() => {
+          el.style.transform = `translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px) scale(0)`;
+          el.style.opacity = '0';
+        });
+        setTimeout(() => el.remove(), 900);
+      }
+    });
+
+    // ---- DRIFTING CAR ----
+    const car = document.getElementById('drift-car');
+    const MARGIN = 40;
+    let carT = 0;        // 0..1 progress around the perimeter
+    const CAR_SPEED = 0.0008;
+    let lastX = 0, lastY = 0;
+    let smokeTimer = 0;
+    let skidTimer = 0;
+    let isDrifting = false;
+
+    function getCarPos(t) {
+      const W = window.innerWidth  - MARGIN * 2;
+      const H = window.innerHeight - MARGIN * 2;
+      const perim = 2 * (W + H);
+      const dist  = ((t % 1) + 1) % 1 * perim;
+      let x, y, angle;
+
+      if (dist < W) {
+        x = MARGIN + dist; y = MARGIN; angle = 0;           // top → right
+      } else if (dist < W + H) {
+        x = MARGIN + W;    y = MARGIN + (dist - W); angle = 90;  // right → down
+      } else if (dist < 2 * W + H) {
+        x = MARGIN + W - (dist - W - H); y = MARGIN + H; angle = 180; // bottom → left
+      } else {
+        x = MARGIN;        y = MARGIN + H - (dist - 2 * W - H); angle = 270; // left → up
+      }
+      return { x, y, angle };
+    }
+
+    function spawnSmoke(x, y) {
+      const s = document.createElement('div');
+      const sz = rand(18, 40);
+      s.className = 'smoke';
+      s.style.cssText = `left:${x - sz/2}px; top:${y - sz/2}px; width:${sz}px; height:${sz}px; --sd:${rand(0.6,1.2).toFixed(2)}s;`;
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1300);
+    }
+
+    function spawnSkid(x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.sqrt(dx*dx + dy*dy);
+      if (len < 2) return;
+      const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+      const s = document.createElement('div');
+      s.className = 'skid';
+      s.style.cssText = `left:${x1}px; top:${y1}px; width:${len}px; transform:rotate(${angle}deg); transform-origin:0 50%;`;
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2200);
+    }
+
+    let prevAngle = 0;
+    let lastFrameTime = 0;
+
+    function animateCar(ts) {
+      const dt = ts - lastFrameTime;
+      lastFrameTime = ts;
+
+      // vary speed slightly for drama
+      const speed = CAR_SPEED * (1 + 0.3 * Math.sin(ts * 0.001));
+      carT += speed;
+
+      const { x, y, angle } = getCarPos(carT);
+
+      // detect corner (angle change) → drift!
+      const angleDiff = Math.abs(angle - prevAngle);
+      isDrifting = angleDiff > 45 && angleDiff < 300;
+      prevAngle = angle;
+
+      // emoji faces right by default, so subtract 90° from our "up=0" system
+      // also flip the car horizontally when going left (angle=180)
+      let cssAngle = angle; // our angle: 0=right,90=down,180=left,270=up
+      let scaleX = 1;
+      if (angle === 180) { scaleX = -1; cssAngle = 0; }
+      if (angle === 270) { cssAngle = -90; }
+
+      car.style.left = (x - 20) + 'px';
+      car.style.top  = (y - 20) + 'px';
+      car.style.transform = `rotate(${cssAngle}deg) scaleX(${scaleX})`;
+
+      if (isDrifting) {
+        car.style.filter = 'drop-shadow(0 0 20px #ffbe0b) drop-shadow(0 0 40px #fb5607)';
+      } else {
+        car.style.filter = 'drop-shadow(0 0 8px #ffbe0b)';
+      }
+
+      // smoke trail
+      smokeTimer += dt || 16;
+      if (smokeTimer > (isDrifting ? 60 : 120)) {
+        smokeTimer = 0;
+        spawnSmoke(x, y);
+      }
+
+      // skid marks at corners
+      skidTimer += dt || 16;
+      if (isDrifting && skidTimer > 40) {
+        skidTimer = 0;
+        spawnSkid(lastX, lastY, x, y);
+      }
+
+      lastX = x; lastY = y;
+      requestAnimationFrame(animateCar);
+    }
+    requestAnimationFrame(animateCar);
+
+
+  </script>
+</body>
+</html>
